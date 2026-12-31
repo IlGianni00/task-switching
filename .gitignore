@@ -1,0 +1,5 @@
+data/
+*_lastrun.py
+*.psydat
+*.log
+__pycache__/
