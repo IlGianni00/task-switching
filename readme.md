@@ -1,8 +1,8 @@
 # Cued task switching with digits (PsychoPy)
 
-A task-switching experiment built in PsychoPy Builder, with a Python script that generates the trial sequences.
+A task-switching experiment built in PsychoPy Builder, with a Python script that generates the trial sequences and an R script that analyses the data.
 
-**Status:** work in progress. The experiment runs from start to finish. No participant data have been collected.
+**Status:** work in progress. The experiment and the analysis run from start to finish. No participant data have been collected, only a pilot on myself.
 
 ## The task
 
@@ -55,6 +55,8 @@ To create the sequences again, run `make_sequences.py`. It needs `openpyxl`, whi
 | `make_sequences.py` | generates the trial sequences |
 | `sequences/` | the generated sequences, one folder per version |
 | `blocksA.xlsx`, `blocksB.xlsx` | block order and instructions for each group |
+| `analysis.R` | analysis of the data files |
+| `response_times.png` | the plot made by `analysis.R` from my pilot session |
 
 ## Main output columns
 
@@ -65,6 +67,27 @@ To create the sequences again, run `make_sequences.py`. It needs `openpyxl`, whi
 | `congruent` | 1 = same key under both rules, 0 = different keys |
 | `resp.corr` | 1 = correct, 0 = wrong or no response |
 | `resp.rt` | response time from digit onset, in seconds |
+
+## Analysis
+
+`analysis.R` reads the files in the `data` folder, calculates the three effects for each participant and draws the response times. It needs R and the `ggplot2` package.
+
+- Practice trials and interrupted sessions are left out.
+- The first trial of each mixed block is left out, because it is neither a switch nor a repeat.
+- Response times include only correct responses of at least 200 ms. Accuracy includes all the other test trials.
+- The setting `use_pilot` at the top of the script chooses between the pilot files and the real data.
+
+### Example: one pilot session
+
+![Response times in single-rule, repeat and switch trials](response_times.png)
+
+| Trials | Mean response time | Correct |
+|---|---|---|
+| Single rule | 506 ms | 98% |
+| Mixed, repeat | 641 ms | 97% |
+| Mixed, switch | 737 ms | 92% |
+
+This is one session by one person, me, recorded in PsychoPy's Pilot mode. It shows that the task and the analysis work. It says nothing about other people: the confidence intervals are calculated over my trials, not over participants. The data file is not included.
 
 ## Known limitation
 
@@ -77,4 +100,4 @@ There is one frame per rule, so every rule switch is also a cue switch. The swit
 - Rogers, R. D., & Monsell, S. (1995). Costs of a predictible switch between simple cognitive tasks. *Journal of Experimental Psychology: General, 124*(2), 207-231. https://doi.org/10.1037/0096-3445.124.2.207
 - Schneider, D. W., & Logan, G. D. (2011). Task-switching performance with 1:1 and 2:1 cue-task mappings: Not so different after all. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 37*(2), 405-415. https://doi.org/10.1037/a0021967
 
-Thomas Giannini, December 2026
+Thomas Giannini, January 2027
